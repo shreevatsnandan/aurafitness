@@ -1,0 +1,17 @@
+{
+  "name": "Fitness AI",
+  "short_name": "FitAI",
+  "description": "AI-powered fitness, workout and diet tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

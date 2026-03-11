@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id             String        @id @default(cuid())
+  email          String        @unique
+  password       String?
+  name           String?
+  age            Int?
+  height         Float?
+  weight         Float?        // Initial weight
+  gender         String?
+  goal           String?       // weight_loss, muscle_gain, maintenance
+  activityLevel  String?
+  workoutDays    Int?
+  dietPriority   String?       // e.g. "home cook food in india"
+  workoutPriority String?      // e.g. "I am going outdoor on jogging track"
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  
+  dailyLogs      DailyLog[]
+  bodyWeights    BodyWeight[]
+  dietPlans      DietPlan[]
+  workoutPlans   WorkoutPlan[]
+}
+
+model DailyLog {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime     // Kept to midnight of the specific localized date
+  
+  workouts  Workout[]
+  foods     FoodEntry[]
+  
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  
+  @@unique([userId, date])
+}
+
+model Workout {
+  id              String   @id @default(cuid())
+  dailyLogId      String
+  dailyLog        DailyLog @relation(fields: [dailyLogId], references: [id], onDelete: Cascade)
+  activity        String
+  distanceKm      Float?
+  durationMinutes Int?
+  timeOfDay       String?
+  caloriesBurned  Int?
+  details         String?
+  createdAt       DateTime @default(now())
+}
+
+model FoodEntry {
+  id                String   @id @default(cuid())
+  dailyLogId        String
+  dailyLog          DailyLog @relation(fields: [dailyLogId], references: [id], onDelete: Cascade)
+  name              String
+  quantity          Float?
+  ingredients       String?  // JSON stringified array or comma-separated
+  estimatedCalories Int?
+  proteinG          Float?
+  carbsG            Float?
+  fatG              Float?
+  mealTime          String?  // e.g., "10:30", "Morning"
+  createdAt         DateTime @default(now())
+}
+
+model BodyWeight {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weightKg  Float
+  date      DateTime @default(now())
+}
+
+model DietPlan {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  calories  Int
+  proteinG  Int
+  carbsG    Int
+  fatG      Int
+  notes     String?
+  date      DateTime @default(now())
+}
+
+model WorkoutPlan {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity  String
+  duration  Int?
+  notes     String?
+  date      DateTime @default(now())
+}

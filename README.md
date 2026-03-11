@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AuraFitness AI - Natural Language Fitness Tracker
 
-## Getting Started
+Welcome to **AuraFitness**, a modern AI-powered fitness tracking application built with Next.js 15 (App Router).
 
-First, run the development server:
+## 🚀 Features
+- **Single AI Prompt Input**: Just type what you did or ate (e.g., *"Ran 3km in 20 min this morning. Had a 3 egg omelet with cheese."*) and Gemini AI extracts workouts, macros, and weight seamlessly.
+- **Beautiful UI Dashboard**: Real-time charts for Weight Trends & Calories Burned, inspired by Apple Health & MyFitnessPal.
+- **Automated Nutrition Estimation**: The AI automatically estimates calories, protein, carbs, and fat based on the meal you input.
+- **Fully Responsive**: Built seamlessly with Tailwind CSS 4.0 using Shadcn UI design semantics.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🛠️ Tech Stack
+- **Framework**: Next.js 15 (React 19, TypeScript)
+- **Styling**: Tailwind CSS v4, Lucide Icons, Custom Premium Components
+- **Database**: Prisma ORM, SQLite (Optimized for Local Development MVP)
+- **Charts**: Recharts (Responsive area and bar charts)
+- **AI**: Google Gemini API (`@google/genai`)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ How to Run
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Set your Gemini API Key:**
+   Create a `.env.local` file in the root directory and add your Google Gemini API key:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Start the Development Server:**
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
+3. **Enjoy!**
+   Open [http://localhost:3000](http://localhost:3000) and click **Get Started**. A demo user will automatically be provisioned, and you'll be dropped into your powerful new dashboard!
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 💾 Migrating to PostgreSQL
+As requested in your prompt, you can seamlessly migrate this prototype to PostgreSQL:
+1. Open `prisma/schema.prisma`.
+2. Change `provider = "sqlite"` to `provider = "postgresql"`.
+3. Add a `DATABASE_URL` environment variable containing your PostgreSQL connection string to your `.env` file.
+4. Run `npx prisma db push` to generate your Postgres database!
